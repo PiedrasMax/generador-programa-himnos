@@ -975,8 +975,9 @@ function editSD(idx) {
   document.querySelector("#btnCancelarSD").onclick = () => { ed.innerHTML = ""; };
 }
 
-async function exportarPDF() {
-  actualizarAvisoMaestro();
+async function exportarPDF(estado = maestroState) {
+  if (!estado || !Array.isArray(estado.servicios)) estado = maestroState;
+  if (estado === maestroState) actualizarAvisoMaestro();
   if (!window.jspdf || !window.jspdf.jsPDF || !window.jspdf.jsPDF.API.autoTable) {
     alert("Falta jsPDF o AutoTable. Cargalos antes de app.js.");
     return;
@@ -990,10 +991,10 @@ async function exportarPDF() {
 
   // --- Marca de agua (opcional) ---
     // Dibujar ANTES de tabla y cabeceras, así queda por detrás
-    if (maestroState.marcaAguaDataUrl) {
+    if (estado.marcaAguaDataUrl) {
     try {
         // Propiedades de la imagen
-        const imgProps = doc.getImageProperties(maestroState.marcaAguaDataUrl);
+        const imgProps = doc.getImageProperties(estado.marcaAguaDataUrl);
         const imgW = imgProps.width;
         const imgH = imgProps.height;
 
@@ -1013,7 +1014,7 @@ async function exportarPDF() {
         if (gState) doc.setGState(gState);
         } catch (_) { /* no-op */ }
 
-        doc.addImage(maestroState.marcaAguaDataUrl, "PNG", x, y, drawW, drawH, undefined, "FAST");
+        doc.addImage(estado.marcaAguaDataUrl, "PNG", x, y, drawW, drawH, undefined, "FAST");
 
         // Restaurar opacidad normal si se aplicó GState
         try {
@@ -1030,9 +1031,9 @@ async function exportarPDF() {
   const set = (f="helvetica", s="normal", z=10) => { doc.setFont(f, s); doc.setFontSize(z); };
   const TXT = [20,20,20], GRID=[190,190,190], HEAD=[0,0,0], HTXT=[255,255,255];
 
-  const comunidad = maestroState.comunidad || (maestroState.servicios[0]?.comunidad) || "Los Hornos 1";
-  const periodo = maestroState.periodo ? maestroState.periodo.replace("-", "/") : "MM/AAAA";
-  const ensayos = maestroState.ensayos || "";
+  const comunidad = estado.comunidad || (estado.servicios[0]?.comunidad) || "Los Hornos 1";
+  const periodo = estado.periodo ? estado.periodo.replace("-", "/") : "MM/AAAA";
+  const ensayos = estado.ensayos || "";
 
   // --- Cabecera por página (como tu 02/2026) ---
   const drawHeader = () => {
@@ -1094,7 +1095,7 @@ async function exportarPDF() {
   };
 
   // --- Cuerpo: dos filas por SD (R1 principal con objetos {ref,name}; R2 opcionales texto simple)
-  const serviciosOrdenados = sortServiciosByFecha(maestroState.servicios);
+  const serviciosOrdenados = sortServiciosByFecha(estado.servicios);
   
   const body = [];
     serviciosOrdenados.forEach(sd => {
@@ -1184,7 +1185,7 @@ async function exportarPDF() {
     }
   });
 
-  doc.save(`PROGRAMA_HIMNOS_${(maestroState.periodo || "MES-AAAA")}.pdf`);
+  doc.save(`PROGRAMA_HIMNOS_${(estado.periodo || "MES-AAAA")}.pdf`);
 }
 
   function parseISODateSafe(s) {

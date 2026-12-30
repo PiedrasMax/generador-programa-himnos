@@ -7,7 +7,7 @@
     <!-- MUY IMPORTANTE para móvil -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Tu hoja de estilos con cache-busting -->
-    <link rel="stylesheet" href="./styles.css?v=20261021" />
+    <link rel="stylesheet" href="./styles.css?v=20261230" />
 
 </head>
 <body>
@@ -64,6 +64,7 @@
       <div class="btn-row" style="margin: 10px 0 16px 0; display:flex; gap:8px; flex-wrap:wrap;">
         <button id="modoColaborador">Modo Colaborador</button>
         <button id="modoMaestro">Modo Maestro</button>
+        <button id="modoCompartido">Programa compartido</button>
       </div>
 
         <div class="topbar">
@@ -74,6 +75,7 @@
       <div class="module-grid" id="appGrid">
         <div id="colaborador" class="hidden"></div>
         <div id="maestro" class="hidden"></div>
+        <div id="compartido" class="hidden"></div>
       </div>
     
       <!-- Acciones importantes “sticky” en móvil (opcional) -->
@@ -118,8 +120,9 @@
       </div>
     </div>
 
-    <script src="./app.js?v=20261021"></script>
+    <script src="./app.js?v=20261230"></script>
 
+    <script src="./compartido.js?v=20261230"></script>
 </body>
 
 </html>

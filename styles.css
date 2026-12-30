@@ -316,3 +316,14 @@ button:hover{ background:#111; }
 .aviso-repeticiones { background: #fff8d0; border: 1px solid #b58c27; border-radius: 6px; padding: 10px 12px; margin: 10px 0; overflow-wrap: anywhere; }
 .aviso-repeticiones p, .aviso-repeticiones h4 { margin: 6px 0; }
 .aviso-repeticiones ul { margin-top: 4px; padding-left: 24px; }
+
+/* Programa compartido: los estilos existentes de selector y PDF no cambian. */
+#compartido { grid-column: 1 / -1; width: 100%; }
+#compartido label { display:block; margin:.5em 0; }
+#compartido input:not([type=checkbox]) { max-width:100%; box-sizing:border-box; }
+#compartido #shStatus { font-weight:600; min-height:1.2em; }
+#compartido .sh-error { color:#9c1b14; }
+#compartido .sh-service-title { display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center; }
+#compartido summary { cursor:pointer; }
+#compartido .sh-import { margin-top:12px; }
+#compartido button:disabled { opacity:.5; cursor:wait; }
