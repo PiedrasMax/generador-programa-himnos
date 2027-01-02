@@ -75,7 +75,17 @@ let browser;
     return pdf;
   }
   await open();
-  assert.equal(await page.evaluate(() => catalogo.length), 737);
+  assert.equal(await page.evaluate(() => catalogo.length), 762);
+  const catalogAudit = await page.evaluate(() => ({
+    hr: catalogo.filter(h => h.himnario === 'HR').length,
+    hi: catalogo.filter(h => h.himnario === 'HI').length,
+    hc: catalogo.filter(h => h.himnario === 'HC').map(h => Number(h.numero)).sort((a,b) => a-b),
+    hc308: catalogo.find(h => h.himnario === 'HC' && h.numero === '308')?.nombre
+  }));
+  assert.equal(catalogAudit.hr, 200);
+  assert.equal(catalogAudit.hi, 98);
+  assert.deepEqual(catalogAudit.hc, Array.from({ length: 464 }, (_, i) => i + 1));
+  assert.equal(catalogAudit.hc308, 'Vistamos las armas de la luz');
   await process(first);
   assert.equal(await page.locator('#avisoRepeticionesMaestro').isVisible(), false);
   await process(second);
